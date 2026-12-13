@@ -79,6 +79,31 @@ export function criarJulgadorClaude(opcoes: { cliente: ClienteClaude; modelo?: s
   };
 }
 
+/**
+ * Explica em português simples por que a consulta à IA falhou, sem expor nada sensível.
+ * Aparece na tela para ajudar a achar o problema (chave errada, modelo errado, limite...).
+ */
+export function descreverErroIA(erro: unknown): string {
+  if (erro && typeof erro === "object") {
+    const e = erro as { status?: unknown; name?: unknown; message?: unknown };
+    if (typeof e.status === "number") {
+      const status = e.status;
+      const detalhe =
+        typeof e.message === "string" ? e.message.replace(/\s+/g, " ").replace(/sk-[\w-]+/g, "***").slice(0, 140) : "";
+      if (status === 401) return "a chave da API do Claude foi recusada: confira ANTHROPIC_API_KEY (erro 401)";
+      if (status === 403) return "a chave não tem permissão para usar este modelo (erro 403)";
+      if (status === 404) return `modelo não encontrado: confira ANTHROPIC_MODEL (erro 404)${detalhe ? ` — ${detalhe}` : ""}`;
+      if (status === 400) return `pedido recusado pela API (erro 400)${detalhe ? ` — ${detalhe}` : ""}`;
+      if (status === 429) return "limite de uso ou de crédito atingido na conta do Claude (erro 429)";
+      if (status >= 500) return `o serviço do Claude está indisponível ou sobrecarregado (erro ${status})`;
+      return `erro ${status} da API do Claude`;
+    }
+    if (e.name === "ZodError") return "a resposta da IA veio fora do formato esperado";
+    if (e.message === "A IA não devolveu a decisão no formato esperado") return "a resposta da IA veio fora do formato esperado";
+  }
+  return "falha de conexão com o Claude ou tempo esgotado";
+}
+
 // --- Modo sem IA (reserva e testes) -----------------------------------------
 
 const PALAVRAS_POR_CATEGORIA: [CategoriaNicho, string[]][] = [

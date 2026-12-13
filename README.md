@@ -11,6 +11,10 @@ O dono cuida de tudo (pratos, fotos, preços, bairros, QR Codes) por um painel n
 - [x] Etapa 4: painel do dono (modo demonstração e fichário online)
 - [ ] Etapa 5: publicação (Vercel, em andamento) e testes no celular
 
+## Outro projeto neste repositório
+
+- `ofertas-saude/`: curador de ofertas de saúde e bem-estar para grupo de WhatsApp (projeto separado, com o próprio `package.json`). Veja `ofertas-saude/README.md`.
+
 ## Como funciona
 
 | Parte | O que faz |

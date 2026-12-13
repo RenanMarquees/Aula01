@@ -1,4 +1,4 @@
-import { encurtarNome, frasePadrao, type Julgador } from "./julgador";
+import { descreverErroIA, encurtarNome, frasePadrao, type Julgador } from "./julgador";
 import {
   cortarNoLimite,
   conferirMensagem,
@@ -111,9 +111,11 @@ export async function curar(entrada: unknown, opcoes: OpcoesCuradoria): Promise<
     verificacoes.push({
       item: "Análise do nicho",
       ok: false,
-      detalhe: "Não consegui consultar a IA ou a resposta veio fora do formato",
+      detalhe: `Não consegui consultar a IA: ${descreverErroIA(erro)}`,
     });
-    return rejeitar("Não foi possível analisar o produto agora (erro ao consultar a IA). Nada foi publicado");
+    return rejeitar(
+      `Não foi possível analisar o produto agora (erro ao consultar a IA: ${descreverErroIA(erro)}). Nada foi publicado`,
+    );
   }
 
   const categoria = julgamento.categoria;
